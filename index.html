@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blooming Petals - Fresh Flowers for Every Occasion</title>
+    <style>
+        /* Global Styles */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        h1, h2, h3 {
+            color: #8b5a2b; /* Earthy brown for headings */
+        }
+        a {
+            text-decoration: none;
+            color: #8b5a2b;
+        }
+        button {
+            background-color: #ff69b4; /* Pink */
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #ff1493; /* Deeper pink on hover */
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            transition: transform 0.3s;
+        }
+        img:hover {
+            transform: scale(1.05); /* Slight zoom on hover */
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        /* Navigation */
+        nav {
+            background-color: #fff;
+            padding: 10px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            margin: 0;
+            padding: 0;
+        }
+        nav li {
+            margin: 0 20px;
+        }
+        nav a {
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: #ff69b4;
+        }
+        /* Banner */
+        .banner {
+            background-image: url('https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80'); /* Colorful flower banner */
+            background-size: cover;
+            background-position: center;
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+        .banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0,0,0,0.3); /* Overlay for text readability */
+        }
+        .banner h1, .banner p, .banner button {
+            position: relative;
+            z-index: 1;
+        }
+        /* Sections */
+        section {
+            padding: 50px 0;
+        }
+        .about, .why-choose, .contact {
+            background-color: #fff;
+        }
+        .products, .offers {
+            background-color: #f0f8ff; /* Light blue for freshness */
+        }
+        /* Products Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .product {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .product img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .product h3 {
+            margin: 10px 0;
+        }
+        .price {
+            color: #ff69b4;
+            font-weight: bold;
+        }
+        /* Offers */
+        .offers .offer {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .offers img {
+            width: 200px;
+            height: 150px;
+            object-fit: cover;
+        }
+        .offers .text {
+            padding: 20px;
+        }
+        /* Why Choose Us */
+        .features {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+        .feature {
+            text-align: center;
+            margin: 20px;
+        }
+        .feature i {
+            font-size: 2em;
+            color: #ff69b4;
+        }
+        /* Contact */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        /* Footer */
+        footer {
+            background-color: #8b5a2b;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+        }
+        .social-icons a {
+            margin: 0 10px;
+            color: white;
+            font-size: 1.5em;
+        }
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            nav li {
+                margin: 10px 0;
+            }
+            .banner {
+                height: 300px;
+            }
+            .gallery {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+            .offers .offer {
+                flex-direction: column;
+            }
+            .features {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#offers">Special Offers</a></li>
+                <li><a href="#why">Why Choose Us</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="home" class="banner">
+        <h1>Fresh Flowers for Every Occasion</h1>
+        <p>Welcome to Blooming Petals, where beauty blooms!</p>
+        <button onclick="window.location.href='#products'">Shop Now</button>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <h2>About Us</h2>
+            <p>At Blooming Petals, we are passionate about bringing the beauty of nature into your life. Our flower shop has been serving the community for over a decade, providing fresh, vibrant flowers that brighten any occasion. From handpicked roses to exquisite bouquets, we ensure every petal tells a story of freshness and love.</p>
+            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Flower shop interior" style="width: 100%; max-width: 600px; display: block; margin: 20px auto;">
+        </div>
+    </section>
+
+    <section id="products" class="products">
+        <div class="container">
+            <h2>Our Products</h2>
+            <div class="gallery">
+                <div class="product">
+                    <img src="https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Rose Bouquet">
+                    <h3>Rose Bouquet</h3>
+                    <p class="price">$29.99</p>
+                    <p>Perfect for romance.</p>
+                </div>
+                <div class="product">
+                    <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Tulip Bouquet">
+                    <h3>Tulip Bouquet</h3>
+                    <p class="price">$24.99</p>
+                    <p>Bright and cheerful.</p>
+                </div>
+                <div class="product">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Sunflower Bouquet">
+                    <h3>Sunflower Bouquet</h3>
+                    <p class="price">$19.99</p>
+                    <p>Sunny and vibrant.</p>
+                </div>
+                <div class="product">
+                    <img src="https://images.unsplash.com/photo-1520637836862-4d197d17c155?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Wedding Arrangement">
+                    <h3>Wedding Flowers</h3>
+                    <p class="price">$99.99</p>
+                    <p>Elegant and timeless.</p>
+                </div>
+                <div class="product">
+                    <img src="https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Birthday Bouquet">
+                    <h3>Birthday Flowers</h3>
+                    <p class="price">$34.99</p>
+                    <p>Colorful celebrations.</p>
+                </div>
+                <div class="product">
+                    <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Anniversary Bouquet">
+                    <h3>Anniversary Flowers</h3>
+                    <p class="price">$39.99</p>
+                    <p>Romantic memories.</p>
+                </div>
+                <div class="product">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Gift Box">
+                    <h3>Gift Flowers</h3>
+                    <p class="price">$49.99</p>
+                    <p>Thoughtful surprises.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="offers" class="offers">
+        <div class="container">
+            <h2>Special Offers</h2>
+            <div class="offer">
+                <img src="https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Seasonal Deal">
+                <div class="text">
+                    <h3>Spring Bloom Sale</h3>
+                    <p>Get 20% off on all bouquets this season! Fresh tulips and daffodils at unbeatable prices.</p>
+                    <button>Claim Offer</button>
+                </div>
+            </div>
+            <div class="offer">
+                <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Discount Deal">
+                <div class="text">
+                    <h3>Buy One Get One Half Off</h3>
+                    <p>Purchase any bouquet and get the second at 50% discount. Perfect for gifts!</p>
+                    <button>Claim Offer</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="why" class="why-choose">
+        <div class="container">
+            <h2>Why Choose Us</h2>
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-leaf"></i>
+                    <h3>Fresh Flowers</h3>
+                    <p>Handpicked daily for maximum freshness.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-truck"></i>
+                    <h3>Fast Delivery</h3>
+                    <p>Same-day delivery in your area.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-dollar-sign"></i>
+                    <h3>Affordable Prices</h3>
+                    <p>Quality flowers without breaking the bank.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-palette"></i>
+                    <h3>Custom Bouquets</h3>
+                    <p>Design your own unique arrangements.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>Contact Us</h2>
+            <p>Phone: (123) 456-7890</p>
+            <p>Email: info@bloomingpetals.com</p>
+            <p>Location: 123 Flower Street, Bloom City, BC 12345</p>
+            <form class="contact-form">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <textarea placeholder="Your Message" rows="5" required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+            <p>&copy; 2023 Blooming Petals. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Font Awesome for icons -->
+    <script src="https://kit.fontawesome.com/a076d05399.js"></script>
+</body>
+</html>
